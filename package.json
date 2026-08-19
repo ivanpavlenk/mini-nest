@@ -19,10 +19,13 @@
   },
   "homepage": "https://github.com/ivanpavlenk/mini-nest#readme",
   "devDependencies": {
+    "@types/node": "^26.2.0",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"
   },
   "dependencies": {
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
     "reflect-metadata": "^0.2.2"
   }
 }
