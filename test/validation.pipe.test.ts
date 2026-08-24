@@ -2,11 +2,11 @@ import { describe, expect, it } from 'vitest'
 import { CreateUserDto } from '../src/dto/create-user.dto'
 import {
     ValidationException,
-    ValidationPipe
-} from '../src/pipes/validation.pipe'
+    ZodValidationPipe
+} from '../src/pipes/zod-validation.pipe'
 
 describe('ValidationPipe', () => {
-    const pipe = new ValidationPipe()
+    const pipe = new ZodValidationPipe()
 
     it('returns a DTO instance for a valid body', async () => {
         const result = await pipe.transform(

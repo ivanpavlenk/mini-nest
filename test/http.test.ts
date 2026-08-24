@@ -46,7 +46,10 @@ describe('HTTP dispatcher', () => {
 
         expect(response.status).toBe(200)
         expect(JSON.stringify(body)).toMatch(/42/)
-        expect(body).toEqual({ id: '42' })
+        expect(body).toEqual({
+            id: '42',
+            requestId: expect.any(String)
+        })
     })
 
     it('injects @Query into the handler', async () => {
@@ -65,7 +68,10 @@ describe('HTTP dispatcher', () => {
 
         const response = await fetch(`${app.baseUrl}/users`, {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
+            headers: {
+                'content-type': 'application/json',
+                Authorization: 'Bearer test'
+            },
             body: JSON.stringify(payload)
         })
         const body = await response.json()
@@ -77,7 +83,10 @@ describe('HTTP dispatcher', () => {
     it('rejects invalid DTO with 400 and field details', async () => {
         const response = await fetch(`${app.baseUrl}/users`, {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
+            headers: {
+                'content-type': 'application/json',
+                Authorization: 'Bearer test'
+            },
             body: JSON.stringify({ email: 'not-an-email' })
         })
         const body = await response.json()
@@ -97,7 +106,10 @@ describe('HTTP dispatcher', () => {
 
         const response = await fetch(`${app.baseUrl}/users`, {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
+            headers: {
+                'content-type': 'application/json',
+                Authorization: 'Bearer test'
+            },
             body: JSON.stringify({
                 email: 'ivan@test.com',
                 name: 'Ivan'

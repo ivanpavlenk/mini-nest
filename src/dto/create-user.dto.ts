@@ -1,10 +1,13 @@
-import { IsEmail, IsString, MinLength } from 'class-validator'
+import { z } from 'zod'
+
+export const createUserSchema = z.object({
+    email: z.string().email(),
+    name: z.string().min(2)
+})
 
 export class CreateUserDto {
-    @IsEmail()
-    email!: string
+    static schema = createUserSchema
 
-    @IsString()
-    @MinLength(2)
+    email!: string
     name!: string
 }
